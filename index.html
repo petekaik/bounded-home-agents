@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bounded-home-agents</title>
+<meta name="description" content="Agents that run parts of a home inside limits a person set in code.">
+<style>
+  :root { --bg: #fafaf8; --fg: #1c1c1a; --muted: #5c5c57; --line: #e2e2dc; --accent: #2b5d8a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161615; --fg: #ecece8; --muted: #a3a39c; --line: #2e2e2b; --accent: #8ab8e0; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1rem 4rem; }
+  h1 { font-size: 1.9rem; margin: 0 0 .4rem; }
+  p.lead { color: var(--muted); margin-top: 0; }
+  h2 { font-size: 1.15rem; margin-top: 2.2rem; }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  td, th { text-align: left; padding: .45rem .5rem .45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>bounded-home-agents</h1>
+  <p class="lead">Two agents run parts of one home. A model proposes; plain code decides whether the proposal may touch the house.</p>
+
+  <h2>Panel loop</h2>
+  <p>A wall-panel page that improves itself: telemetry becomes issues, a low-cost model builds one change a day, gates reject unsafe diffs, a canary tablet runs the build for 24 hours, and a bad signal rolls it back without a person.</p>
+
+  <h2>Mona</h2>
+  <p>An operator agent for Home Assistant. She reads state, tunes labelled settings within their limits, switches lights and blinds on request, and never holds the API token or touches a lock.</p>
+
+  <h2>Record so far</h2>
+  <table>
+    <tr><th>Measure</th><th>Value</th></tr>
+    <tr><td>Builder PRs, 9 days</td><td>5, plus 1 build rejected by gates</td></tr>
+    <tr><td>Automatic rollbacks</td><td>3 on the canary, 1 on the live panel</td></tr>
+    <tr><td>Event-loop latency, 72 h</td><td>p50 1 ms, p95 8 ms, p99 57 ms</td></tr>
+  </table>
+  <p class="note">Figures transcribed by hand from the private system's history; sources and method in the README.</p>
+
+  <p>Every limit and figure links to the line that enforces or records it: <a href="https://github.com/petekaik/bounded-home-agents">source and docs on GitHub</a>.</p>
+</main>
+</body>
+</html>

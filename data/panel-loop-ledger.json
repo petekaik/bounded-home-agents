@@ -1,0 +1,13 @@
+{
+  "source": "the private loop's state history, copied by hand; issue and PR numbers refer to the private repo",
+  "window": "2026-11-21 to 2026-11-29",
+  "events": [
+    {"date": "2026-11-21", "builder_pr": 3, "canary": "6a67355", "outcome": "rolled back", "signal": "reconnects 1.20/h vs 0.00/h before", "note": "false alarm: the server restarted under both panels; fixed by the shared-reconnect filter"},
+    {"date": "2026-11-22", "builder_pr": 5, "canary": "10e58e7", "outcome": "rolled back", "signal": "reconnects 6.40/h vs 2.36/h before"},
+    {"date": "2026-11-24", "builder_pr": 11, "canary": "a4ec906", "outcome": "rolled back", "signal": "first render 9424 ms vs 560 ms before"},
+    {"date": "2026-11-25", "builder_pr": 12, "canary": "68bf5ac", "outcome": "promoted 2026-11-28, then live rollback", "signal": "first render 1050 ms vs 536 ms before (live watch)"},
+    {"date": "2026-11-28", "issue": 13, "outcome": "build rejected by gates", "signal": "checks.sh failed"},
+    {"date": "2026-11-29", "builder_pr": 14, "canary": "af72f9f", "outcome": "in canary at time of writing"}
+  ],
+  "totals": {"builder_prs_opened": 5, "rejected_before_pr": 1, "canary_rollbacks": 3, "promoted": 1, "live_rollbacks": 1, "still_live": 0}
+}

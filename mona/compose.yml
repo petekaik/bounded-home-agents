@@ -1,0 +1,22 @@
+# Token isolation, trimmed from the private deploy file. Paths and addresses are placeholders.
+services:
+  mona:                                   # the agent (Hermes Agent, pinned by digest)
+    image: nousresearch/hermes-agent@sha256:7537d1a37590ad36fd7ed7e5d561de1a97fac84d38b70f5f9ad845ba2f10cf41
+    user: "10000:10000"
+    env_file:
+      - .env                              # model keys only; no Home Assistant token
+    volumes:
+      - ${MONA_HOME}/data:/opt/data       # the tools directory is not mounted here
+    command: ["gateway", "run"]
+    network_mode: "service:mona-tools"    # reaches the tools on loopback
+    depends_on: [mona-tools]
+
+  mona-tools:                             # same image, entrypoint replaced: no agent runs here
+    image: nousresearch/hermes-agent@sha256:7537d1a37590ad36fd7ed7e5d561de1a97fac84d38b70f5f9ad845ba2f10cf41
+    user: "10000:10000"
+    entrypoint: ["/opt/hermes/.venv/bin/python3", "/app/house_tools.py"]
+    env_file:
+      - tools.env                         # HA_URL and HA_TOKEN: the only container that gets them
+    volumes:
+      - ${MONA_HOME}/tools:/app:ro        # the tool code is read-only to the tools themselves
+      - ${MONA_HOME}/perf:/perf           # latency prober's SQLite
