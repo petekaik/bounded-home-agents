@@ -33,6 +33,8 @@ can point at. A model proposes; plain code decides whether the proposal may touc
 | Event-loop stalls before the fix | 10 probes of 6 to 24 s in 150 s | [stalls](https://github.com/petekaik/bounded-home-agents/blob/50ac059ee952a038addedf7f6ac6ab3ac3bf49e5/data/event-loop-stalls.json#L3-L11) |
 | Event-loop latency after, 72 h | p50 1 ms, p95 8 ms, p99 57 ms over 46,971 pings | [stalls](https://github.com/petekaik/bounded-home-agents/blob/50ac059ee952a038addedf7f6ac6ab3ac3bf49e5/data/event-loop-stalls.json#L13-L18) |
 
+The ledger and the stall data are transcribed by hand from the private system's state history and logs, so they record what happened but cannot be checked against the original here.
+
 One of the three canary rollbacks was a false alarm, and that is part of the record: the server restarted under
 both panels at once. The fix counts a reconnect only if the other panel did not see one within a minute
 ([gates.py#L32-L34](https://github.com/petekaik/bounded-home-agents/blob/50ac059ee952a038addedf7f6ac6ab3ac3bf49e5/panel_loop/gates.py#L32-L34)).

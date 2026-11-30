@@ -31,7 +31,7 @@ minutes over its existing websocket. An hourly job on a home computer does the r
 
 ## What happened
 
-From the [ledger](https://github.com/petekaik/bounded-home-agents/blob/50ac059ee952a038addedf7f6ac6ab3ac3bf49e5/data/panel-loop-ledger.json#L4-L13), 2026-11-21 to 2026-11-29:
+From the ledger, transcribed by hand from the private loop's state history ([ledger](https://github.com/petekaik/bounded-home-agents/blob/50ac059ee952a038addedf7f6ac6ab3ac3bf49e5/data/panel-loop-ledger.json#L4-L13)), 2026-11-21 to 2026-11-29:
 
 | Builder PR | Outcome | Signal |
 |---|---|---|
