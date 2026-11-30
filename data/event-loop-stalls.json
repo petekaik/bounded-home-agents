@@ -1,0 +1,18 @@
+{
+  "method": "round trip of a Home Assistant websocket ping; a ping is answered by the event loop, so its delay is the delay every switch press waits through",
+  "before": {
+    "date": "2026-11-27",
+    "probe": "manual curl to the REST API every 0.5 s",
+    "window_s": 150,
+    "slow_probes": 10,
+    "slow_range_s": [6, 24],
+    "cause": "two blocking jobs on the event loop: a vacuum map extractor (about 10 s every 20 s) and a presence collector's full device dump (about 1.5 s every 30 s)"
+  },
+  "after_fix_spot_check": {"date": "2026-11-27", "probe": "same curl loop", "probes": 161, "over_300_ms": 0},
+  "after": {
+    "window": "72 h ending 2026-11-30",
+    "probe": "mona/perf_tools.py prober, websocket ping every 5 s",
+    "pings": 46971, "p50_ms": 1, "p95_ms": 8, "p99_ms": 57, "max_ms": 9076,
+    "stalls_over_300_ms": 140, "stall_share": "0.3 %", "regular_period": false
+  }
+}
