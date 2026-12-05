@@ -4,6 +4,19 @@ Mona runs on Hermes Agent in a container on the home NAS. She answers questions 
 performance on a schedule, and proposes changes. Her reach into Home Assistant is a small set of tools, and the
 limits on those tools are code, not instructions in a prompt.
 
+## LLM services
+
+- **Agent:** Hermes Agent, pinned by image digest, in a container on the home NAS. It answers in chat, in Home
+  Assistant's conversation panel and by voice, and runs scheduled reviews (maintenance daily, performance daily
+  and every 3 hours, network daily, Bluetooth presence weekly).
+- **Models:** a low-cost open model on a paid cloud plan, with two other models on the same plan as an ordered
+  fallback. Nothing from the house goes to a free tier.
+- **Inside Home Assistant:** a small shim makes the agent look like a local Ollama server, so Home Assistant's
+  built-in Ollama integration uses Mona as a conversation agent without a custom integration.
+- **Voice:** in Mona's voice pipeline, commands go to Home Assistant's own local intent matcher first and
+  everything else to Mona; she answers with a Finnish neural voice. Speech-to-text is still the phone's own; the
+  measurement chose Whisper small with the home's names as the replacement ([voice](voice.md)), not yet running.
+
 ## Token isolation
 
 Two containers share one network namespace. The agent container gets model keys only. The tools container is

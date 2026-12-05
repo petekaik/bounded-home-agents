@@ -1,0 +1,53 @@
+# The one place the floor planner's output becomes an action: HA moves the thermostat setpoint.
+# Extract from the private home configuration; entity names are the home's own (Finnish).
+automation:
+
+  - id: kylpyhuone_lattialammitys_spot_price
+    alias: Kylpyhuone · Lattialämmitys, pörssisähkö
+    description: >-
+      L3: follows sensor.lattialammitys_suunnitelma (Mona's learned-model planner) when it is fresh; otherwise the
+      rules below. The heating stays on and only the setpoint moves. Comfort setpoint in the day's cheapest
+      lattialammitys_mukavuustunnit hours (ranked within the calendar day, so an expensive day still gets its cheapest
+      hours) and whenever the price is below lattialammitys_aina_halpa; eco setpoint otherwise, so the tiled floor
+      never goes cold. Above lattialammitys_hintakatto it is eco even in a cheap hour (price spike). While the house is
+      in use, two daily routines are comfort regardless of price: 2 cheapest hours of 04-07 (before the morning
+      shower) and 3 cheapest of 18-22 weekdays / 19-23 weekends (evening shower and drying). Manual
+      switch off (e.g. summer) is respected: this only changes the setpoint while the heating is on.
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id:
+          - binary_sensor.lattialammitys_halpa_tunti
+          - input_number.lattialammitys_mukavuuslampo
+          - input_number.lattialammitys_saastolampo
+          - switch.lattialammitys
+          - sensor.lattialammitys_suunnitelma
+        to: ~
+      - trigger: time_pattern
+        minutes: "/15"
+      - trigger: homeassistant
+        event: start
+    conditions:
+      - "{{ is_state('switch.lattialammitys', 'on') }}"
+    actions:
+      - variables:
+          # Mona's planner (mona repo tools/floor_planner.py) publishes the plan every 15 min; if it is older than
+          # 40 min (HA restart, mona-tools down) the rule-based binary_sensor above takes over.
+          plan_fresh: >-
+            {{ states('sensor.lattialammitys_suunnitelma') in ['on', 'off']
+               and (now() - states.sensor.lattialammitys_suunnitelma.last_updated).total_seconds() < 2400 }}
+          heat: >-
+            {{ is_state('sensor.lattialammitys_suunnitelma', 'on') if plan_fresh
+               else is_state('binary_sensor.lattialammitys_halpa_tunti', 'on') }}
+          comfort: "{{ states('input_number.lattialammitys_mukavuuslampo') | float(25) }}"
+          # Planned slot: setpoint above the floor goal so the thermostat really runs (the planner decides when to
+          # stop); rule fallback: the comfort temperature itself.
+          target: >-
+            {{ ([comfort + 2, 28] | min if plan_fresh else comfort) if heat
+               else states('input_number.lattialammitys_saastolampo') | float(21) }}
+      - if: "{{ states('number.lattialammitys_tavoitelampo') | float(0) != target }}"
+        then:
+          - action: number.set_value
+            target: {entity_id: number.lattialammitys_tavoitelampo}
+            data: {value: "{{ target }}"}
+
