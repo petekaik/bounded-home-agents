@@ -23,6 +23,21 @@ can point at. A model proposes; plain code decides whether the proposal may touc
 | Read the whole API | Reads are a fullmatch allowlist of state and history paths | [house_tools.py#L16-L19](https://github.com/petekaik/bounded-home-agents/blob/50ac059ee952a038addedf7f6ac6ab3ac3bf49e5/mona/house_tools.py#L16-L19) |
 | Hold the token | Token lives only in the tools container | [compose.yml#L5-L19](https://github.com/petekaik/bounded-home-agents/blob/50ac059ee952a038addedf7f6ac6ab3ac3bf49e5/mona/compose.yml#L5-L19) |
 
+## Who does what
+
+Home Assistant runs the house; Mona reads it, reviews it and proposes. Where both touch the same thing, Home
+Assistant keeps a fallback that works without her.
+
+| Area | Home Assistant | Mona |
+|---|---|---|
+| Lights, blinds, scenes | All automations | Switches lights and blinds only when asked |
+| Locks, alarm | All of it | No tool reaches them |
+| Floor heating | Applies the plan; own price rules when the plan is stale | Learns the floor, plans the cheapest slots ([case](docs/case-floor-heating.md)) |
+| Settings | Holds every threshold, with its own min and max | Tunes only thresholds labelled for her, within those limits |
+| Voice | Matches commands locally, first | Answers everything else ([voice](docs/voice.md)) |
+| Health | Alerts on offline devices and panels | Daily and weekly reviews of performance, network and presence; reports and proposes |
+| Changes to the house | A person reviews and deploys | Writes proposals; never deploys |
+
 ## Results so far
 
 | Measure | Value | Source |
@@ -44,6 +59,7 @@ both panels at once. The fix counts a reconnect only if the other panel did not 
 - [Dusk blinds: an agent's diagnosis, reviewed and corrected](docs/case-dusk-blinds.md)
 - [Event-loop stalls: finding what froze every switch press](docs/case-event-loop-stalls.md)
 - [Floor heating: a learned thermal model buys the cheap hours](docs/case-floor-heating.md)
+- [Voice: which speech-to-text fits Finnish home commands](docs/voice.md)
 
 ## Run the checks
 

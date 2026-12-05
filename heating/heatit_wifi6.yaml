@@ -1,0 +1,84 @@
+# Heatit WiFi6 V2 floor thermostat in Home Assistant over its local REST API. No HA integration exists for it.
+# GET /api/status = readings + parameters; POST /api/parameters {"<parameter>": value} = write ({"status":"Success"}).
+# The API is undocumented; Heatit's own Homey driver (github.com/Heatit-Controls/no.ThermoFloor, drivers/WiFi6) writes
+# operatingMode 1 = on (Heat) and 0 = off. 192.0.2.10 stands for the thermostat's LAN address.
+# Extract from the private home configuration; entity names are the home's own (Finnish).
+
+rest:
+  - resource: http://192.0.2.10/api/status
+    scan_interval: 30
+    timeout: 10
+    sensor:
+      - name: Lattialämmitys · Lattia
+        unique_id: kylpyhuone_lattia_temperature
+        value_template: "{{ value_json.floorTemperature }}"
+        device_class: temperature
+        state_class: measurement
+        unit_of_measurement: "°C"
+      - name: Lattialämmitys · Huone
+        unique_id: kylpyhuone_lattialammitys_internal_temperature
+        value_template: "{{ value_json.internalTemperature }}"
+        device_class: temperature
+        state_class: measurement
+        unit_of_measurement: "°C"
+      - name: Lattialämmitys · Teho
+        unique_id: kylpyhuone_lattialammitys_power
+        value_template: "{{ value_json.currentPower }}"
+        device_class: power
+        state_class: measurement
+        unit_of_measurement: "W"
+      - name: Lattialämmitys · Energia
+        unique_id: kylpyhuone_lattialammitys_energy
+        value_template: "{{ value_json.totalConsumption }}"
+        device_class: energy
+        state_class: total_increasing
+        unit_of_measurement: "kWh"
+      - name: Lattialämmitys · Tila
+        unique_id: kylpyhuone_lattialammitys_state
+        value_template: "{{ value_json.state }}"
+      - name: Lattialämmitys · Toimintatila
+        unique_id: kylpyhuone_lattialammitys_operating_mode
+        value_template: "{{ value_json.parameters.operatingMode }}"
+      - name: Lattialämmitys · Tavoite (laite)
+        unique_id: kylpyhuone_lattialammitys_setpoint_reported
+        value_template: "{{ value_json.parameters.heatingSetpoint }}"
+        device_class: temperature
+        unit_of_measurement: "°C"
+
+rest_command:
+  kylpyhuone_lattialammitys_set:
+    url: http://192.0.2.10/api/parameters
+    method: post
+    content_type: application/json
+    payload: "{{ params | tojson }}"
+    timeout: 10
+
+template:
+  - switch:
+      - name: Lattialämmitys
+        unique_id: kylpyhuone_lattialammitys
+        state: "{{ states('sensor.lattialammitys_toimintatila') == '1' }}"
+        turn_on:
+          - action: rest_command.kylpyhuone_lattialammitys_set
+            data: {params: {operatingMode: 1}}
+          - action: homeassistant.update_entity
+            target: {entity_id: sensor.lattialammitys_toimintatila}
+        turn_off:
+          - action: rest_command.kylpyhuone_lattialammitys_set
+            data: {params: {operatingMode: 0}}
+          - action: homeassistant.update_entity
+            target: {entity_id: sensor.lattialammitys_toimintatila}
+  - number:
+      - name: Lattialämmitys · Tavoitelämpö
+        unique_id: kylpyhuone_lattialammitys_setpoint
+        state: "{{ states('sensor.lattialammitys_tavoite_laite') | float(0) }}"
+        min: 5
+        max: 35
+        step: 0.5
+        unit_of_measurement: "°C"
+        set_value:
+          - action: rest_command.kylpyhuone_lattialammitys_set
+            data:
+              params: {heatingSetpoint: "{{ value | float }}"}
+          - action: homeassistant.update_entity
+            target: {entity_id: sensor.lattialammitys_tavoite_laite}

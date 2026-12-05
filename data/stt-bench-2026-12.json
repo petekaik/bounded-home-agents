@@ -1,0 +1,14 @@
+{
+ "what": "Finnish voice commands to Home Assistant: 52 clips (26 commands x 2 synthetic voices), speech-to-text on a Mac M1 CPU, transcript run through HA's own intent matcher. correct = the meant intent and exactly the meant entities. Before/after = HA sentences and aliases before and after a fix deployed 2026-12-04.",
+ "date": "2026-12-04",
+ "clips": 52,
+ "configs": [
+  {"config": "faster-whisper small", "exact": 12, "correct_before": 7, "correct_after": 19, "wrong_target": 0, "median_s": 1.5, "max_s": 2.2},
+  {"config": "faster-whisper small + home names as prompt", "exact": 26, "correct_before": 17, "correct_after": 44, "wrong_target": 0, "median_s": 2.7, "max_s": 12.0},
+  {"config": "qwen3-asr 0.6b int4", "exact": 0, "correct_before": 0, "correct_after": 8, "wrong_target": 0, "median_s": 0.4, "max_s": 0.7},
+  {"config": "qwen3-asr 0.6b int4 + names", "exact": 1, "correct_before": 1, "correct_after": 6, "wrong_target": 0, "median_s": 2.6, "max_s": 25.1},
+  {"config": "sherpa Parakeet TDT v3", "exact": 20, "correct_before": 13, "correct_after": 29, "wrong_target": 0, "median_s": 0.10, "max_s": 0.17},
+  {"config": "faster-whisper large-v3-turbo", "exact": 32, "correct_before": 19, "correct_after": 42, "wrong_target": 0, "median_s": 20, "max_s": 44},
+  {"config": "faster-whisper large-v3-turbo + names", "exact": 35, "correct_before": 20, "correct_after": 46, "wrong_target": 0, "median_s": 39, "max_s": 106}
+ ]
+}
