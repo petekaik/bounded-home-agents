@@ -8,7 +8,7 @@ and does giving it the home's own device and room names as a prompt help?
 intent matcher in a dry run, so a clip counts as correct only if it would have switched exactly the meant device.
 The run was repeated after a fix to Home Assistant's Finnish sentences and aliases.
 
-**Results** ([stt-bench-2026-12.json](https://github.com/petekaik/bounded-home-agents/blob/@SHA@/data/stt-bench-2026-12.json#L6-L14)):
+**Results** ([stt-bench-2026-12.json](https://github.com/petekaik/bounded-home-agents/blob/9f074bcccb3e3057f8e29c3b485ccb2e745f4248/data/stt-bench-2026-12.json#L6-L14)):
 
 | Configuration | Correct before fix | Correct after fix | Wrong device | Median latency |
 |---|---|---|---|---|
@@ -17,8 +17,8 @@ The run was repeated after a fix to Home Assistant's Finnish sentences and alias
 | Parakeet TDT v3 | 13 / 52 | 29 / 52 | 0 | 0.10 s |
 | Whisper large-v3-turbo + home names | 20 / 52 | 46 / 52 | 0 | 39 s |
 
-([small + names, L8](https://github.com/petekaik/bounded-home-agents/blob/@SHA@/data/stt-bench-2026-12.json#L8), [Parakeet, L11](https://github.com/petekaik/bounded-home-agents/blob/@SHA@/data/stt-bench-2026-12.json#L11),
-[turbo + names, L13](https://github.com/petekaik/bounded-home-agents/blob/@SHA@/data/stt-bench-2026-12.json#L13))
+([small + names, L8](https://github.com/petekaik/bounded-home-agents/blob/9f074bcccb3e3057f8e29c3b485ccb2e745f4248/data/stt-bench-2026-12.json#L8), [Parakeet, L11](https://github.com/petekaik/bounded-home-agents/blob/9f074bcccb3e3057f8e29c3b485ccb2e745f4248/data/stt-bench-2026-12.json#L11),
+[turbo + names, L13](https://github.com/petekaik/bounded-home-agents/blob/9f074bcccb3e3057f8e29c3b485ccb2e745f4248/data/stt-bench-2026-12.json#L13))
 
 **What it showed.** The model was only half the problem. Giving the model the home's names more than doubled
 small Whisper's correct commands (7 to 17), and the rest of the misses were Home Assistant's own sentence gaps and a
