@@ -1,0 +1,11 @@
+name: Tests
+on: [pull_request, push]
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 panel_loop/test_gates.py
+      - run: python3 mona/test_house_tools.py
+      - run: python3 mona/floor_planner.py
+      - run: python3 mona/perf_tools.py
